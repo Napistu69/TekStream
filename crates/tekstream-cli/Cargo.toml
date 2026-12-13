@@ -1,0 +1,22 @@
+[package]
+name = "tekstream-cli"
+description = "TekStream command line: diagnose, probe, sources, preflight, record and remux (offline; FFmpeg as a separate program)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+build = "build.rs"
+
+[[bin]]
+name = "tekstream-cli"
+path = "src/main.rs"
+
+[dependencies]
+tekstream-core = { path = "../tekstream-core" }
+
+[build-dependencies]
+serde_json = "1"
+
+[dev-dependencies]
+tempfile = "3.27.0"

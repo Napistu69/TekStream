@@ -1,0 +1,20 @@
+[workspace]
+resolver = "2"
+members = ["crates/tekstream-core", "crates/tekstream-cli", "src-tauri"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Napištu / TekTribe Ecosystem"]
+repository = "https://github.com/Napistu69/TekStream"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true
+
+[profile.dev.package."*"]
+opt-level = 2

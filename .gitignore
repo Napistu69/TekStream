@@ -1,0 +1,24 @@
+# Build output and caches (all rebuildable)
+node_modules/
+dist/
+target/
+src-tauri/gen/
+src-tauri/target/
+*.tsbuildinfo
+
+# Packaging scratch
+TekStream-*-windows-portable/
+TekStream-*-windows-portable.zip
+TekStream-*-SHA256SUMS.txt
+release/
+portable-check/
+shots-check/
+
+# Editors and OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+__pycache__/
+*.pyc

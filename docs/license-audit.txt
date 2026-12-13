@@ -1,0 +1,66 @@
+TekStream license audit
+
+npm: 87 packages (6 shipped in the app)
+cargo: 469 packages (359 shipped in the app)
+
+Licence metadata corrected after reading the LICENSE file: 0
+
+Problems (GPL/AGPL/LGPL/SSPL, unknown, or a shipped licence outside the allow-list): 0
+
+Forbidden copyleft image stacks (libvips/sharp, ImageMagick, GraphicsMagick, GIMP, tldraw, libheif, x265, FFmpeg, LibRaw, real node-canvas) found: 0
+
+Network or telemetry packages shipped in the app: 0
+
+MPL-2.0 (allowed unchanged, listed in NOTICE): 17
+  npm lightningcss@1.33.0  MPL-2.0  [build/dev only]
+  npm lightningcss-android-arm64@1.33.0  MPL-2.0  [build/dev only]
+  npm lightningcss-darwin-arm64@1.33.0  MPL-2.0  [build/dev only]
+  npm lightningcss-darwin-x64@1.33.0  MPL-2.0  [build/dev only]
+  npm lightningcss-freebsd-x64@1.33.0  MPL-2.0  [build/dev only]
+  npm lightningcss-linux-arm-gnueabihf@1.33.0  MPL-2.0  [build/dev only]
+  npm lightningcss-linux-arm64-gnu@1.33.0  MPL-2.0  [build/dev only]
+  npm lightningcss-linux-arm64-musl@1.33.0  MPL-2.0  [build/dev only]
+  npm lightningcss-linux-x64-gnu@1.33.0  MPL-2.0  [build/dev only]
+  npm lightningcss-linux-x64-musl@1.33.0  MPL-2.0  [build/dev only]
+  npm lightningcss-win32-arm64-msvc@1.33.0  MPL-2.0  [build/dev only]
+  npm lightningcss-win32-x64-msvc@1.33.0  MPL-2.0  [build/dev only]
+  cargo cssparser@0.38.0  MPL-2.0  [shipped]
+  cargo cssparser-macros@0.7.1  MPL-2.0  [shipped]
+  cargo dtoa-short@0.3.5  MPL-2.0  [shipped]
+  cargo option-ext@0.2.0  MPL-2.0  [shipped]
+  cargo selectors@0.41.0  MPL-2.0  [shipped]
+
+Other permissive licences, build/dev tools only (not in the app): 0
+
+License expressions seen:
+   211  MIT OR Apache-2.0
+   165  MIT
+    64  Apache-2.0 OR MIT
+    20  Zlib OR Apache-2.0 OR MIT
+    18  Unicode-3.0
+    17  MPL-2.0
+    11  MIT/Apache-2.0
+     7  Apache-2.0
+     5  Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
+     4  BSD-3-Clause
+     4  Unlicense OR MIT
+     4  Apache-2.0/MIT
+     3  ISC
+     3  MIT OR Apache-2.0 OR Zlib
+     2  Zlib
+     2  MIT OR Zlib OR Apache-2.0
+     2  BSD-3-Clause OR MIT OR Apache-2.0
+     2  MIT OR Apache-2.0 OR LGPL-2.1-or-later
+     2  Unlicense/MIT
+     1  0BSD OR MIT OR Apache-2.0
+     1  BlueOak-1.0.0 OR MIT OR Apache-2.0
+     1  BSD-3-Clause AND MIT
+     1  BSD-3-Clause/MIT
+     1  Apache-2.0 AND MIT
+     1  CC0-1.0 OR MIT-0 OR Apache-2.0
+     1  Apache-2.0 / MIT
+     1  BSD-2-Clause OR MIT OR Apache-2.0
+     1  Apache-2.0 WITH LLVM-exception
+     1  (MIT OR Apache-2.0) AND Unicode-3.0
+
+RESULT: PASS - zero GPL/AGPL/LGPL/SSPL, zero unknown, no forbidden image stack, no network or telemetry code, shipped parts all on the allow-list

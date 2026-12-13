@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>TekStream</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a0c08"/><stop offset="1" stop-color="#4a1f12"/></linearGradient>
+  </defs>
+  <rect x="32" y="32" width="960" height="960" rx="200" fill="url(#bg)"/>
+  <path d="M76 120 L512 80 L948 120 L948 300 L512 265 L76 300 Z" fill="#ffffff" fill-opacity="0.06"/>
+  <rect x="36" y="36" width="952" height="952" rx="196" fill="none" stroke="#D9A441" stroke-opacity="0.35" stroke-width="8"/>
+  <path d="M 612.0 408.4 A 144 144 0 0 1 612.0 615.6" stroke="#D9A441" stroke-width="52" stroke-linecap="round" fill="none"/>
+  <path d="M 412.0 615.6 A 144 144 0 0 1 412.0 408.4" stroke="#D9A441" stroke-width="52" stroke-linecap="round" fill="none"/>
+  <path d="M 691.9 325.7 A 259 259 0 0 1 691.9 698.3" stroke="#DF7E3E" stroke-width="52" stroke-linecap="round" fill="none"/>
+  <path d="M 332.1 698.3 A 259 259 0 0 1 332.1 325.7" stroke="#DF7E3E" stroke-width="52" stroke-linecap="round" fill="none"/>
+  <path d="M 771.8 243.0 A 374 374 0 0 1 771.8 781.0" stroke="#E5573B" stroke-width="52" stroke-linecap="round" fill="none"/>
+  <path d="M 252.2 781.0 A 374 374 0 0 1 252.2 243.0" stroke="#E5573B" stroke-width="52" stroke-linecap="round" fill="none"/>
+  <circle cx="512" cy="512" r="78" fill="#D9A441"/>
+  <circle cx="512" cy="512" r="30" fill="#E5573B"/>
+</svg>
