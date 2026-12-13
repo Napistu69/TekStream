@@ -18,4 +18,5 @@ First public release.
 - Global hotkeys and a tray icon.
 - `tekstream-cli` for diagnose, probe, sources, preflight, record and remux.
 - `TekStream --diagnose` and `tekstream-cli diagnose`: 10-point self-check, exit 0 on pass, before any window opens.
+- Stopping a recording or stream now works with FFmpeg installed by Chocolatey, Scoop or Winget. Those installs start the real ffmpeg.exe through a small shim; TekStream now stops the shim and the real FFmpeg together (Windows Job Object; process group elsewhere) so Stop never hangs.
 - MIT licence. No account, no cloud, no telemetry.

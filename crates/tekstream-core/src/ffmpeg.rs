@@ -87,11 +87,7 @@ impl Output {
 
 /// Runs program with args, collecting output, killing it after timeout.
 pub fn run(program: &Path, args: &[OsString], timeout: Duration) -> crate::Result<Output> {
-    let mut child = command(program)
-        .args(args)
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
-        .spawn()
+    let mut child = crate::proc_tree::ManagedChild::spawn(command(program).args(args).stdout(Stdio::piped()).stderr(Stdio::piped()))
         .map_err(|e| format!("Could not start {}: {e}", program.display()))?;
     let mut so = child.stdout.take().unwrap();
     let mut se = child.stderr.take().unwrap();

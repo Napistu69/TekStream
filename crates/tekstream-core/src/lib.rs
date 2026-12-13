@@ -17,6 +17,7 @@ pub mod flv;
 pub mod linked_names;
 pub mod pipeline;
 pub mod preflight;
+pub mod proc_tree;
 pub mod progress;
 pub mod replay;
 pub mod scene;

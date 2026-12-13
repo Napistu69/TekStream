@@ -10,7 +10,7 @@
 use std::collections::VecDeque;
 use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
-use std::process::{Child, ChildStdin, Stdio};
+use std::process::{ChildStdin, Stdio};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::mpsc::{self, Receiver, SyncSender, TrySendError};
 use std::sync::{Arc, Mutex, MutexGuard};
@@ -26,6 +26,7 @@ use crate::progress::{is_progress_line, Progress, ProgressParser};
 use crate::replay::ReplayRing;
 use crate::scene::RecordFormat;
 use crate::stream::{backoff, Redactor, STABLE_AFTER};
+use crate::proc_tree::ManagedChild;
 use crate::util;
 
 #[derive(Clone, Debug, PartialEq)]
@@ -229,7 +230,7 @@ fn spawn_stderr(mut err: impl Read + Send + 'static, tail: Arc<Mutex<VecDeque<St
         .ok()
 }
 
-fn kill_after(child: &mut Child, wait: Duration) -> Option<std::process::ExitStatus> {
+fn kill_after(child: &mut ManagedChild, wait: Duration) -> Option<std::process::ExitStatus> {
     let start = Instant::now();
     loop {
         match child.try_wait() {
@@ -245,7 +246,7 @@ fn kill_after(child: &mut Child, wait: Duration) -> Option<std::process::ExitSta
 }
 
 struct EncoderProc {
-    child: Child,
+    child: ManagedChild,
     id: String,
     threads: Vec<JoinHandle<()>>,
     stderr: Arc<Mutex<VecDeque<String>>>,
@@ -256,7 +257,7 @@ struct Recording {
     path: PathBuf,
     format: RecordFormat,
     slot: u64,
-    child: Child,
+    child: ManagedChild,
     writer: Option<JoinHandle<()>>,
     stderr: Arc<Mutex<VecDeque<String>>>,
     started: Instant,
@@ -274,7 +275,7 @@ struct Inner {
     stream: Option<StreamCtl>,
     replay_on: bool,
     preview: Option<PreviewOut>,
-    idle_preview: Option<Child>,
+    idle_preview: Option<ManagedChild>,
 }
 
 struct Shared {
@@ -416,7 +417,7 @@ impl Studio {
         let (Some(plan), Some(pv)) = (g.plan.as_ref(), g.preview.as_ref()) else { return };
         let e = &plan.encoder;
         match pipeline::preview_args(&e.video, e.pip.as_ref(), (e.width, e.height), e.fps, pv) {
-            Ok(args) => match crate::ffmpeg::command(&self.ffmpeg).args(&args).stdout(Stdio::null()).stderr(Stdio::null()).spawn() {
+            Ok(args) => match ManagedChild::spawn(crate::ffmpeg::command(&self.ffmpeg).args(&args).stdout(Stdio::null()).stderr(Stdio::null())) {
                 Ok(c) => g.idle_preview = Some(c),
                 Err(err) => self.shared.log("error", &format!("Preview could not start: {err}")),
             },
@@ -451,7 +452,7 @@ impl Studio {
         if pipe_audio {
             cmd.stdin(Stdio::piped());
         }
-        let mut child = cmd.spawn().map_err(|e| format!("Could not start FFmpeg ({}): {e}", self.ffmpeg.display()))?;
+        let mut child = ManagedChild::spawn(&mut cmd).map_err(|e| format!("Could not start FFmpeg ({}): {e}", self.ffmpeg.display()))?;
         let mut threads = Vec::new();
         if pipe_audio {
             let stdin = child.stdin.take().ok_or("no stdin")?;
@@ -557,12 +558,7 @@ impl Studio {
         let path = util::unique_path(&plan.record_dir, &util::timestamp_stem("TekStream"), ext);
         self.ensure_encoder(&mut g)?;
         let args = pipeline::recorder_args(&path, plan.record_format)?;
-        let mut child = crate::ffmpeg::command(&self.ffmpeg)
-            .args(&args)
-            .stdin(Stdio::piped())
-            .stdout(Stdio::null())
-            .stderr(Stdio::piped())
-            .spawn()
+        let mut child = ManagedChild::spawn(crate::ffmpeg::command(&self.ffmpeg).args(&args).stdin(Stdio::piped()).stdout(Stdio::null()).stderr(Stdio::piped()))
             .map_err(|e| format!("Could not start the recorder: {e}"))?;
         let (tx, rx) = mpsc::sync_channel::<Vec<u8>>(1024);
         let writer = spawn_writer(child.stdin.take().ok_or("no stdin")?, rx, "tekstream-rec");
@@ -833,7 +829,7 @@ fn stream_supervisor(ff: PathBuf, args: Vec<String>, shared: Arc<Shared>, stop: 
     args.splice(insert_at..insert_at, ["-progress".to_string(), "pipe:2".to_string()]);
     while !stop.load(Ordering::Relaxed) {
         *lock(&shared.stream_state) = StreamState::Connecting { attempt };
-        let spawned = crate::ffmpeg::command(&ff).args(&args).stdin(Stdio::piped()).stdout(Stdio::null()).stderr(Stdio::piped()).spawn();
+        let spawned = ManagedChild::spawn(crate::ffmpeg::command(&ff).args(&args).stdin(Stdio::piped()).stdout(Stdio::null()).stderr(Stdio::piped()));
         let mut child = match spawned {
             Ok(c) => c,
             Err(e) => {

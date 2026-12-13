@@ -668,3 +668,76 @@ fn self_check_text_reports_ten_points() {
     let crash = tekstream_core::diagnose::run_check("boom", || panic!("x"));
     assert!(!crash.ok && crash.detail == "crashed");
 }
+
+// ---------- process trees (Chocolatey/Scoop/Winget ffmpeg shims) ----------
+
+/// A wrapper that starts a long-lived grandchild which inherits our stdout, like the ffmpeg.exe shim.
+fn shim_command() -> std::process::Command {
+    #[cfg(unix)]
+    {
+        let mut c = std::process::Command::new("sh");
+        c.args(["-c", "sleep 60 & wait"]);
+        c
+    }
+    #[cfg(windows)]
+    {
+        let mut c = std::process::Command::new("cmd");
+        c.args(["/c", "ping -n 60 127.0.0.1"]);
+        c
+    }
+}
+
+#[test]
+fn killing_a_shim_also_kills_the_real_process_and_closes_its_pipes() {
+    use std::io::Read;
+    use std::process::Stdio;
+    use std::time::{Duration, Instant};
+    use tekstream_core::proc_tree::ManagedChild;
+
+    let mut child = ManagedChild::spawn(shim_command().stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped())).unwrap();
+    let mut out = child.stdout.take().unwrap();
+    let mut err = child.stderr.take().unwrap();
+    let t_out = std::thread::spawn(move || {
+        let mut v = Vec::new();
+        let _ = out.read_to_end(&mut v);
+    });
+    let t_err = std::thread::spawn(move || {
+        let mut v = Vec::new();
+        let _ = err.read_to_end(&mut v);
+    });
+    std::thread::sleep(Duration::from_millis(400)); // let the wrapper start its grandchild
+    assert!(child.try_wait().unwrap().is_none(), "the wrapper is still running");
+    let start = Instant::now();
+    child.kill().unwrap();
+    child.wait().unwrap();
+    t_out.join().unwrap();
+    t_err.join().unwrap();
+    let took = start.elapsed();
+    assert!(took < Duration::from_secs(3), "stop took {took:?}: the grandchild kept the pipes open");
+    child.kill().unwrap_or(()); // killing twice is harmless
+}
+
+#[test]
+fn managed_child_is_a_normal_child_when_nothing_goes_wrong() {
+    use std::io::Read;
+    use std::process::Stdio;
+    use tekstream_core::proc_tree::ManagedChild;
+    #[cfg(unix)]
+    let mut cmd = {
+        let mut c = std::process::Command::new("sh");
+        c.args(["-c", "echo hello; exit 3"]);
+        c
+    };
+    #[cfg(windows)]
+    let mut cmd = {
+        let mut c = std::process::Command::new("cmd");
+        c.args(["/c", "echo hello & exit 3"]);
+        c
+    };
+    let mut child = ManagedChild::spawn(cmd.stdout(Stdio::piped())).unwrap();
+    let mut s = String::new();
+    child.stdout.take().unwrap().read_to_string(&mut s).unwrap();
+    assert!(s.contains("hello"));
+    assert_eq!(child.wait().unwrap().code(), Some(3));
+    assert!(child.id() > 0);
+}
