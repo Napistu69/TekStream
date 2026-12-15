@@ -25,9 +25,9 @@ TekStream is a screen recorder and livestreamer for the TekTribe. One encode fee
 
 1. Install [FFmpeg](https://ffmpeg.org/download.html) and put `ffmpeg.exe` on your PATH, or next to `TekStream.exe`.
 2. Download either:
-   - **Installer**: `TekStream_0.1.0_x64-setup.exe` (updates in place without breaking shortcuts), or
-   - **Portable zip**: `TekStream-0.1.0-windows-portable.zip` (no install; unzip and run).
-3. Check the download against `TekStream-0.1.0-SHA256SUMS.txt`.
+   - **Installer**: `TekStream_0.1.1_x64-setup.exe` (updates in place without breaking shortcuts), or
+   - **Portable zip**: `TekStream-0.1.1-windows-portable.zip` (no install; unzip and run).
+3. Check the download against `TekStream-0.1.1-SHA256SUMS.txt`.
 4. Optional: run `TekStream.exe --diagnose` or `tekstream-cli.exe diagnose`. Exit code 0 means all 10 checks passed.
 
 ## Use
