@@ -21,7 +21,7 @@ pub struct ThemePreset {
 
 pub const THEMES: [ThemePreset; 2] = [
     ThemePreset { id: "ember", label: "Ember", text: "#f7ebdf", accent: "#d9a441", background: "#2c140e", button: "#e5573b" },
-    ThemePreset { id: "jungle", label: "Jungle", text: "#ffffff", accent: "#005500", background: "#00aa00", button: "#00ff7f" },
+    ThemePreset { id: "jungle", label: "Jungle", text: "#ffffff", accent: "#55ff00", background: "#00aa00", button: "#00ff7f" },
 ];
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]

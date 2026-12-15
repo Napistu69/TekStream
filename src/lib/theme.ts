@@ -18,9 +18,9 @@ export const THEMES: Record<"ember" | "jungle", { label: string; vars: ThemeVars
     vars: { bg1: "#140b09", bg2: "#2c140e", bg3: "#5c2615", panel: "rgba(255, 236, 214, 0.07)", panelStrong: "rgba(255, 236, 214, 0.12)", border: "rgba(217, 164, 65, 0.30)", text: "#f7ebdf", muted: "#cdb9a8", accent: BRAND.gold, accent2: BRAND.ember, button: BRAND.ember, buttonText: "#1b0d08", field: "rgba(12, 6, 4, 0.45)", light: false, desk: "rgba(10, 5, 3, 0.35)" },
   },
   jungle: {
-    // Text #FFFFFF, Accent #005500, Background #00AA00, Buttons #00FF7F, as deep forest-green glass.
+    // Text #FFFFFF, Accent #55FF00, Background #00AA00, Buttons #00FF7F, as deep forest-green glass.
     label: "Jungle",
-    vars: { bg1: "#002a00", bg2: "#005e00", bg3: "#00aa00", panel: "rgba(0, 24, 0, 0.30)", panelStrong: "rgba(0, 24, 0, 0.42)", border: "rgba(0, 255, 127, 0.30)", text: "#ffffff", muted: "#d2f2d2", accent: "#005500", accent2: "#00ff7f", button: "#00ff7f", buttonText: "#062b12", field: "rgba(0, 20, 0, 0.5)", light: false, desk: "rgba(0, 18, 0, 0.38)" },
+    vars: { bg1: "#002a00", bg2: "#005e00", bg3: "#00aa00", panel: "rgba(0, 24, 0, 0.30)", panelStrong: "rgba(0, 24, 0, 0.42)", border: "rgba(0, 255, 127, 0.30)", text: "#ffffff", muted: "#d2f2d2", accent: "#55ff00", accent2: "#00ff7f", button: "#00ff7f", buttonText: "#062b12", field: "rgba(0, 20, 0, 0.5)", light: false, desk: "rgba(0, 18, 0, 0.38)" },
   },
 };
 

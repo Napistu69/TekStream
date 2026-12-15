@@ -92,7 +92,7 @@ pub fn check_settings(tmp: &Path, window: Option<&dyn Fn() -> Result<String, Str
     ensure(d.theme == "ember" && THEMES[0].label == "Ember", "the default theme must be Ember")?;
     ensure(THEMES.iter().all(|t| !t.label.contains("TekTribe")), "a theme is still called TekTribe ...")?;
     let j = THEMES.iter().find(|t| t.id == "jungle").ok_or("Jungle theme missing")?;
-    ensure((j.text, j.accent, j.background, j.button) == ("#ffffff", "#005500", "#00aa00", "#00ff7f"), "Jungle colours are wrong")?;
+    ensure((j.text, j.accent, j.background, j.button) == ("#ffffff", "#55ff00", "#00aa00", "#00ff7f"), "Jungle colours are wrong")?;
     ensure(!d.update_check, "the update check must be off by default")?;
     let old = Settings { theme: "TekTribe Ember".into(), font_size: 99, ..Settings::default() }.normalized();
     ensure(old.theme == "ember" && old.font_size == crate::settings::MAX_FONT, "old settings were not repaired")?;

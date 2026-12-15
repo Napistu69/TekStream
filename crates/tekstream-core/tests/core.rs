@@ -369,7 +369,7 @@ fn themes_are_ember_by_default_and_jungle_is_exact() {
     assert_eq!(THEMES[0].label, "Ember");
     assert!(THEMES.iter().all(|t| !t.label.contains("TekTribe")));
     let j = THEMES[1];
-    assert_eq!((j.label, j.text, j.accent, j.background, j.button), ("Jungle", "#ffffff", "#005500", "#00aa00", "#00ff7f"));
+    assert_eq!((j.label, j.text, j.accent, j.background, j.button), ("Jungle", "#ffffff", "#55ff00", "#00aa00", "#00ff7f"));
     assert!(!d.update_check, "update check is off by default");
     let s = Settings { theme: " TekTribe Ember ".into(), font_family: "Comic".into(), font_size: 3, preview_fps: 99, ..Default::default() };
     let n = s.normalized();

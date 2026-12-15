@@ -43,8 +43,8 @@ describe("themes", () => {
   });
   it("Jungle uses exactly the four colours Napištu chose", () => {
     const j = THEMES.jungle.vars;
-    expect([j.text, j.accent, j.bg3, j.button]).toEqual(["#ffffff", "#005500", "#00aa00", "#00ff7f"]);
-    expect(settingsRs).toContain('text: "#ffffff", accent: "#005500", background: "#00aa00", button: "#00ff7f"');
+    expect([j.text, j.accent, j.bg3, j.button]).toEqual(["#ffffff", "#55ff00", "#00aa00", "#00ff7f"]);
+    expect(settingsRs).toContain('text: "#ffffff", accent: "#55ff00", background: "#00aa00", button: "#00ff7f"');
   });
   it("normalizes like the Rust side and keeps update checks off", () => {
     const s = normalizeSettings({ theme: "Jungle" as never, fontSize: 99, custom: { text: "#ABCDEF", accent: "red", background: null, button: null } });
