@@ -24,13 +24,12 @@ Main parts
 - serde, serde_json, chrono: MIT OR Apache-2.0.
 - React 19: MIT. Lucide icons (lucide-react): ISC. https://lucide.dev
 
-Mozilla Public License 2.0 parts (shipped, unmodified)
--------------------------------------------------------
-MPL-2.0 is file-level copyleft: it covers only these crates' own files, which
-TekStream uses unchanged (they come with Tauri's webview layer). Source is at
-the links below. Licence text: https://mozilla.org/MPL/2.0/
-
-- cssparser 0.38.0, cssparser-macros 0.7.1     https://github.com/servo/rust-cssparser
-- selectors 0.41.0                             https://github.com/servo/stylo
-- dtoa-short 0.3.5                             https://github.com/upsuper/dtoa-short
-- option-ext 0.2.0                             https://github.com/soc/option-ext
+No MPL-2.0 code ships in the app
+--------------------------------
+TekStream itself contains no MPL, GPL, AGPL, LGPL or SSPL code. option-ext (MPL-2.0,
+pulled in by Tauri) is replaced by TekStream's own MIT version in patches/option-ext
+(the same one TekWave 0.2 uses). Four MPL-2.0 crates are used only while
+compiling, when Tauri processes the window's HTML: cssparser, cssparser-macros,
+selectors and dtoa-short. They are not compiled into the app
+(scripts/test_no_mpl_shipped.py checks this). lightningcss (MPL-2.0) is used
+only by the build tool (Vite). Neither is part of the app.

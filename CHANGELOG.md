@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased (proposed 0.1.1)
+- No MPL-2.0 code ships: option-ext is replaced by an MIT version in patches/option-ext (as in TekWave 0.2); the licence audit and deny.toml now allow MPL only for Tauri's compile-time HTML crates.
+
 ## 0.1.0 — 2026-12-12
 
 First public release.

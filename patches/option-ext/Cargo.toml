@@ -1,0 +1,10 @@
+[package]
+name = "option-ext"
+version = "0.2.0"
+edition = "2021"
+license = "MIT"
+publish = false
+description = "TekStream's own MIT replacement (copied from TekWave 0.2) for the option-ext crate (MPL-2.0), pulled in by Tauri through dirs-sys. Same three methods, written from their signatures."
+
+[lib]
+path = "lib.rs"
