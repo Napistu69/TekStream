@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.2 — 2026-12-17
+- README now shows real screenshots of the app (the studio in Ember and in Jungle, and Settings). The portable zip carries the new README. The program itself works the same as 0.1.1.
+
 ## 0.1.1 — 2026-12-15
 - No MPL-2.0 code ships: option-ext is replaced by an MIT version in patches/option-ext (as in TekWave 0.2); the licence audit and deny.toml now allow MPL only for Tauri's compile-time HTML crates.
 - Jungle theme accent changed to #55FF00 (was #005500); other Jungle colours unchanged.

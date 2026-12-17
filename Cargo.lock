@@ -3744,7 +3744,7 @@ dependencies = [
 
 [[package]]
 name = "tekstream"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "global-hotkey",
  "serde",
@@ -3761,7 +3761,7 @@ dependencies = [
 
 [[package]]
 name = "tekstream-cli"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "serde_json",
  "tekstream-core",
@@ -3770,7 +3770,7 @@ dependencies = [
 
 [[package]]
 name = "tekstream-core"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "chrono",
  "cpal",

@@ -4,7 +4,7 @@ import type {
 } from "./types";
 
 export const isDesktop = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
-export const VERSION = "0.1.1";
+export const VERSION = "0.1.2";
 export const LINKS = { github: "https://github.com/Napistu69/TekStream", releases: "https://github.com/Napistu69/TekStream/releases", overseer: "https://overseer.ae", ffmpeg: "https://ffmpeg.org/download.html" } as const;
 export const IMAGE_EXTS = ["png", "jpg", "jpeg", "webp", "bmp"];
 

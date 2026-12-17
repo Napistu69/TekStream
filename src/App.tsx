@@ -16,7 +16,7 @@ import type { AppInfo, ChannelId, ChannelSettings, FfmpegStatus, MeterSnapshot, 
 
 /** What the window shows without the desktop app (the plain browser preview). */
 const PREVIEW_INFO: AppInfo = {
-  version: "0.1.1", github: "https://github.com/Napistu69/TekStream", releases: "https://github.com/Napistu69/TekStream/releases", overseer: "https://overseer.ae", ffmpegDownload: "https://ffmpeg.org/download.html",
+  version: "0.1.2", github: "https://github.com/Napistu69/TekStream", releases: "https://github.com/Napistu69/TekStream/releases", overseer: "https://overseer.ae", ffmpegDownload: "https://ffmpeg.org/download.html",
   themes: [], fonts: [], minFont: 11, maxFont: 24,
   platforms: [{ id: "twitch", label: "Twitch", server: "rtmp://live.twitch.tv/app", serverHint: "", maxVideoKbps: 6000, keyHint: "" }, { id: "custom", label: "Custom RTMP / RTMPS", server: "", serverHint: "", maxVideoKbps: 50000, keyHint: "" }],
   resolutions: [[1920, 1080], [1280, 720]], fps: [30, 60], replayLengths: [15, 30, 60, 120], keyStore: "the system key store", os: "windows",
