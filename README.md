@@ -7,6 +7,16 @@ TekStream is a screen recorder and livestreamer for the TekTribe. One encode fee
 - GitHub: https://github.com/Napistu69/TekStream
 - TekTribe: https://overseer.ae
 
+## Screenshots
+
+Captured from the real app (TekStream 0.1.1) on a Linux test machine, with the built-in test pattern as the preview. On Windows the capture and desktop sound choices differ, but the look is the same.
+
+| Studio, Ember | Studio, Jungle |
+|---|---|
+| ![TekStream studio in the Ember theme, showing the test pattern preview, sound mixer and output controls](docs/shots/main-ember.png) | ![TekStream studio in the Jungle theme](docs/shots/main-jungle.png) |
+
+![TekStream Settings in the Ember theme, showing theme, font, FFmpeg, hotkeys and window options](docs/shots/settings.png)
+
 ## What it does
 
 - **Record** a screen, a window or a test pattern into a crash-safe MKV (or fragmented MP4). Optionally remux to MP4 when you stop.
